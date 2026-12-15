@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light only">
 <title>Akash Sathish</title>
-<meta name="description" content="Akash Sathish. Building Arceo and MailSentry. Computer science and data science at UNC Chapel Hill.">
+<meta name="description" content="Akash Sathish. CS + DS at UNC. Co-founder and CEO of Arceo, backed by the 1789 Student Venture Fund.">
 <meta property="og:title" content="Akash Sathish">
-<meta property="og:description" content="Building Arceo and MailSentry. Computer science and data science at UNC Chapel Hill.">
+<meta property="og:description" content="CS + DS at UNC. Co-founder and CEO of Arceo.">
 <meta property="og:image" content="https://akashsathish.com/assets/og.jpg">
 <meta property="og:url" content="https://akashsathish.com">
 <meta property="og:type" content="profile">
@@ -43,12 +43,30 @@
     padding: clamp(4rem, 17vh, 10rem) max(1.5rem, env(safe-area-inset-right)) 4rem max(1.5rem, env(safe-area-inset-left));
   }
   h1 { font-size: 1.75rem; font-weight: 600; letter-spacing: -.025em; line-height: 1.2; }
-  .intro { margin-top: .6rem; color: var(--soft); max-width: 34rem; }
+  .intro { margin-top: 1rem; color: var(--soft); max-width: 36rem; }
+  .intro + .intro { margin-top: .6rem; }
   .intro a { color: var(--ink); transition: color .15s ease; }
   .intro a:hover { color: var(--c3); }
 
+  .headline { margin-top: .15rem; font: 500 .85rem/1.4 var(--mono); color: var(--c3); }
+  h2 { margin: 3.25rem 0 .4rem; font: 500 .72rem/1 var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: .08em; }
+  .exp { list-style: none; }
+  .exp li { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1.5rem; align-items: baseline; padding: .8rem 0; border-bottom: 1px solid var(--line); }
+  .exp li:last-child { border-bottom: 0; }
+  .exp .org { font-weight: 600; }
+  .exp .role { color: var(--soft); }
+  .exp .role::before { content: "\00b7"; margin: 0 .5rem; color: var(--faint); }
+  .exp time { font: 400 .75rem/1.4 var(--mono); color: var(--faint); white-space: nowrap; }
+  .exp small { grid-column: 1 / -1; color: var(--soft); font-size: .875rem; }
+  .exp a:hover { color: var(--c3); }
+  @media (max-width: 599px) {
+    .exp li { grid-template-columns: 1fr; }
+    .exp .role::before { content: none; }
+    .exp .role { display: block; }
+  }
+
   /* contribution graph */
-  .graph { margin-top: 3.5rem; position: relative; }
+  .graph { margin-top: .9rem; position: relative; }
   .months { display: grid; grid-template-columns: repeat(var(--weeks), 1fr); gap: 3px; margin-bottom: .4rem; font: 400 .7rem/1 var(--mono); color: var(--faint); }
   .months span { white-space: nowrap; }
   .cells { display: grid; grid-template-columns: repeat(var(--weeks), 1fr); grid-template-rows: repeat(7, auto); grid-auto-flow: column; gap: 3px; }
@@ -72,7 +90,7 @@
   .legend span { margin: 0 .3rem; }
   @media (max-width: 599px) { .legend { display: none; } }
 
-  footer { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin-top: 4.5rem; font: 400 .8rem/1 var(--mono); color: var(--soft); }
+  footer { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin-top: 3.75rem; font: 400 .8rem/1 var(--mono); color: var(--soft); }
   footer a { color: var(--ink); transition: color .15s ease; }
   footer a:hover { color: var(--c3); }
 
@@ -82,8 +100,20 @@
 <body>
 <main>
   <h1>Akash Sathish</h1>
-  <p class="intro">Building <a href="https://arceoai.app" target="_blank" rel="noreferrer">Arceo</a> and MailSentry. Computer science and data science at UNC Chapel Hill.</p>
+  <p class="headline">CS + DS @ UNC</p>
+  <p class="intro">UNC student studying Computer Science and Data Science. Co-founder and CEO of <a href="https://arceoai.app" target="_blank" rel="noreferrer">Arceo</a>, backed by the 1789 Student Venture Fund.</p>
 
+  <h2>Experience</h2>
+  <ul class="exp">
+    <li><span><a class="org" href="https://arceoai.app" target="_blank" rel="noreferrer">Arceo</a><span class="role">Co-Founder, CEO</span></span><time>Mar 2026 – Present</time><small>Backed by the 1789 Student Venture Fund</small></li>
+    <li><span><span class="org">Deloitte</span><span class="role">Launchpad</span></span><time>Sep – Oct 2026</time></li>
+    <li><span><a class="org" href="https://sbx.snapbacksports.com" target="_blank" rel="noreferrer">Snapback Sports</a><span class="role">AI Engineer</span></span><time>Aug – Sep 2026</time><small>New York City</small></li>
+    <li><span><span class="org">Intelitrade</span><span class="role">Software Engineer</span></span><time>Jan – May 2026</time><small>Agentic solutions</small></li>
+    <li><span><span class="org">UNC Klotsa Group</span><span class="role">Software Engineer</span></span><time>Dec 2025 – May 2026</time><small>Faculty profile system</small></li>
+    <li><span><span class="org">ThinkSabio</span><span class="role">AI Analyst Intern</span></span><time>May – Aug 2025</time><small>Financial modeling</small></li>
+  </ul>
+
+  <h2>GitHub</h2>
   <section class="graph" id="graph" aria-label="GitHub contributions in the last year">
     <div class="months" id="months" aria-hidden="true"></div>
     <div class="cells" id="cells"></div>
@@ -97,7 +127,7 @@
   <footer>
     <a href="https://github.com/Akash-Sathish8" target="_blank" rel="noreferrer">GitHub</a>
     <a href="https://www.linkedin.com/in/akashsathish/" target="_blank" rel="noreferrer">LinkedIn</a>
-    <a href="/resume">Resume</a>
+    <a href="/assets/Akash_Sathish_Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
     <a id="mail" href="#">Email</a>
   </footer>
 </main>
@@ -149,7 +179,17 @@
   });
   cellsEl.addEventListener('pointerleave', () => tip.classList.remove('on'));
 
-  document.getElementById('mail').href = 'mailto:' + ['akash8', 'unc.edu'].join('@');
+  // Email: copy the address (works even with no mail app set up), and still offer mailto
+  const mail = document.getElementById('mail'), addr = ['akash8', 'unc.edu'].join('@');
+  mail.href = 'mailto:' + addr;
+  mail.addEventListener('click', e => {
+    if (!navigator.clipboard) return;
+    e.preventDefault();
+    navigator.clipboard.writeText(addr).then(() => {
+      mail.textContent = 'Copied ' + addr;
+      clearTimeout(mail.t); mail.t = setTimeout(() => { mail.textContent = 'Email'; }, 2000);
+    }, () => { location.href = 'mailto:' + addr; });
+  });
 </script>
 </body>
 </html>
