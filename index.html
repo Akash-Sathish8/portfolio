@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#FFFFFF">
 <title>Akash Sathish</title>
-<meta name="description" content="Akash Sathish studies Computer Science and Data Science at UNC Chapel Hill. Incoming Software at Fidelity Investments, previously AI Engineer at Snapback Sports.">
+<meta name="description" content="I'm Akash. I study computer science and data science at UNC Chapel Hill, and I build things with AI.">
 <meta property="og:title" content="Akash Sathish">
-<meta property="og:description" content="Computer Science and Data Science at UNC Chapel Hill. Incoming Software at Fidelity Investments.">
+<meta property="og:description" content="I study computer science and data science at UNC Chapel Hill, and I build things with AI.">
 <meta property="og:image" content="https://akashsathish.com/assets/og.jpg">
 <meta property="og:url" content="https://akashsathish.com">
 <meta property="og:type" content="profile">
@@ -17,9 +17,7 @@
 <link rel="icon" href="/favicon-v2-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon-v2.png">
 <link rel="preload" href="/assets/fonts/inter-latin-var-v1.woff2" as="font" type="font/woff2" crossorigin>
-<script>if (document.hidden) document.documentElement.classList.add('no-enter');</script>
 <style>
-  /* Fonts: self-hosted Inter, metric-matched fallback so nothing shifts when it loads */
   @font-face {
     font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
     src: url("/assets/fonts/inter-latin-var-v1.woff2") format("woff2");
@@ -28,755 +26,69 @@
     font-family: "Inter Fallback"; src: local("Arial");
     size-adjust: 107%; ascent-override: 90%; descent-override: 22.43%; line-gap-override: 0%;
   }
-
-  /* Tokens: light theme only */
-  :root {
-    color-scheme: light;
-    --font: Inter, "Inter Fallback", sans-serif;
-    --neutral-primary-soft: #FFFFFF;
-    --neutral-primary: #FFFFFF;
-    --neutral-secondary-soft: #FAFAFA;
-    --neutral-secondary-medium: #F4F4F5;
-    --neutral-secondary-strong: #F4F4F5;
-    --neutral-tertiary: #F4F4F5;
-    --brand-softer: #F5F5F5;
-    --brand: #2E2E2E;
-    --brand-medium: #D4D4D4;
-    --brand-strong: #1A1A1A;
-    --success-soft: #F0FDF4;
-    --border-success-subtle: #BBF7D0;
-    --fg-success-strong: #15803D;
-    --white: #FFFFFF;
-    --heading: #09090B;
-    --body: #71717A;
-    --body-subtle: #A1A1AA;
-    --fg-brand: #2E2E2E;
-    --fg-brand-strong: #1A1A1A;
-    --border-default: #E4E4E7;
-    --border-default-strong: #D4D4D8;
-    --border-brand-subtle: #D4D4D4;
-    --color-1-400: rgba(255,255,255,0.06);
-    --color-1-700: rgba(0,0,0,0.04);
-    --shadow-2xs: 0 1px rgb(0 0 0 / 0.05);
-    --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08);
-    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.08);
-    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.08);
-    --radius-default: 6px;
-    --radius-base: 8px;
-    --radius-full: 9999px;
-    --glint: var(--shadow-2xs), inset var(--color-1-400) 0 6px 0px -5px, var(--color-1-700) 0 4px 10px -5px;
-    /* Motion */
-    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-    /* Fluid layout */
-    --gutter: clamp(16px, 4vw, 48px);
-    --section-y: clamp(32px, 5vw, 64px);
-    --topbar-h: 56px;
-  }
-
-  * { box-sizing: border-box; }
-  html {
-    scroll-behavior: smooth; scroll-padding-top: 24px;
-    -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
-  }
-  html.lock { overflow: hidden; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
   body {
-    margin: 0; background: var(--neutral-primary-soft); color: var(--body);
-    font: 16px/1.625 var(--font); -webkit-font-smoothing: antialiased;
+    background: #fff; color: #18181b;
+    font: 400 15px/1.7 Inter, "Inter Fallback", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
-  img { display: block; max-width: 100%; }
-  svg { flex-shrink: 0; }
-  a { color: var(--fg-brand); text-decoration: underline; text-underline-offset: 2px; }
-  a:hover { text-decoration: none; }
-  button, a, [role="button"] { touch-action: manipulation; }
-  button { -webkit-user-select: none; user-select: none; }
-
-  /* Fluid typography: spec's mobile size at 320px, desktop size at ~1280px */
-  h1, h2, h3 { color: var(--heading); font-weight: 600; margin: 0; }
-  h1 { font-size: clamp(30px, 1.875vw + 24px, 48px); line-height: 1.1; letter-spacing: -0.5px; }
-  h2 { font-size: clamp(24px, 1.25vw + 20px, 36px); line-height: 1.2; letter-spacing: -0.4px; }
-  h3 { font-size: clamp(16px, 0.21vw + 15.3px, 18px); line-height: 1.4; font-weight: 500; }
-  p { margin: 0; }
-  .lead { font-size: clamp(16px, 0.21vw + 15.3px, 18px); line-height: 1.625; max-width: 70ch; }
-  .text-sm { font-size: 14px; line-height: 1.5; }
-
-  /* Buttons */
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    font: 500 14px/1.25rem var(--font); padding: 8px 16px; border-radius: var(--radius-base);
-    border: 1px solid transparent; text-decoration: none; cursor: pointer; white-space: nowrap;
-    box-shadow: var(--glint);
-    transition: transform 160ms var(--ease-out), background-color 150ms ease, color 150ms ease;
+  main {
+    max-width: 36rem; margin: 0 auto;
+    padding: max(4.5rem, 12vh) 1.5rem 4rem;
+    padding-left: max(1.5rem, env(safe-area-inset-left));
+    padding-right: max(1.5rem, env(safe-area-inset-right));
   }
-  .btn:active { transform: scale(0.97); }
-  .btn svg { width: 16px; height: 16px; }
-  .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--neutral-tertiary); }
-  .btn-brand { background: var(--brand); color: var(--white); }
-  .btn-brand:focus-visible { box-shadow: 0 0 0 3px var(--brand-medium); }
-  .btn-tertiary { background: var(--neutral-primary-soft); border-color: var(--border-default); color: var(--body); }
-  .btn-tertiary:active { background: var(--neutral-secondary-medium); }
-  .btn-ghost { background: transparent; color: var(--heading); box-shadow: none; padding: 8px; }
-  .btn-ghost:active { background: var(--neutral-secondary-medium); }
-  .btn-sm { padding: 6px 12px; }
-  @media (hover: hover) and (pointer: fine) {
-    .btn-brand:hover { background: var(--brand-strong); }
-    .btn-tertiary:hover { background: var(--neutral-secondary-medium); color: var(--heading); }
-    .btn-ghost:hover { background: var(--neutral-secondary-medium); }
+  p + p, p + ul, ul + p { margin-top: 1.25rem; }
+  a, button {
+    color: inherit; text-decoration: underline;
+    text-decoration-color: #d4d4d8; text-decoration-thickness: 1px; text-underline-offset: 3px;
+    transition: text-decoration-color .15s ease;
   }
-  /* Touch: every control at least 44px tall */
-  @media (pointer: coarse) { .btn { min-height: 44px; } .btn-ghost { min-width: 44px; } }
-
-  /* Button group */
-  .btn-group { display: inline-flex; border-radius: var(--radius-base); box-shadow: var(--shadow-2xs); }
-  .btn-group .btn { box-shadow: none; border-radius: 0; }
-  .btn-group .btn + .btn { margin-left: -1px; }
-  .btn-group .btn:first-child { border-radius: var(--radius-base) 0 0 var(--radius-base); }
-  .btn-group .btn:last-child { border-radius: 0 var(--radius-base) var(--radius-base) 0; }
-  .btn-group .btn:focus-visible { position: relative; z-index: 1; }
-
-  /* Badges */
-  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
-  .badge { display: inline-flex; align-items: center; font-size: 12px; font-weight: 500; line-height: 1.5;
-           padding: 2px 6px; border: 1px solid; border-radius: var(--radius-default); white-space: nowrap; }
-  .badge-gray { background: var(--neutral-secondary-medium); border-color: var(--border-default); color: var(--heading); }
-  .badge-alt { background: var(--neutral-primary-soft); border-color: var(--border-default); color: var(--heading); }
-  .badge-brand { background: var(--brand-softer); border-color: var(--border-brand-subtle); color: var(--fg-brand-strong); }
-  .badge-success { background: var(--success-soft); border-color: var(--border-success-subtle); color: var(--fg-success-strong); }
-
-  /* Sidebar: fixed on desktop, swipeable drawer below 1024px */
-  .sidebar {
-    position: fixed; top: 0; left: 0; width: min(256px, 85vw); height: 100vh; height: 100dvh; z-index: 30;
-    background: var(--neutral-primary-soft); border-right: 1px solid var(--border-default);
-    transform: translateX(-100%); transition: transform 400ms var(--ease-drawer);
-    touch-action: pan-y;
+  a:hover, button:hover, button[aria-expanded="true"] { text-decoration-color: #18181b; }
+  button {
+    font: inherit; background: none; border: 0; cursor: pointer;
+    text-decoration-style: dotted;
   }
-  .sidebar.open { transform: translateX(0); box-shadow: var(--shadow-lg); }
-  .sidebar.dragging { transition: none; }
-  .sidebar-inner {
-    height: 100%; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column;
-    padding: calc(16px + env(safe-area-inset-top, 0px)) 12px calc(16px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
-  }
-  .sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .sidebar-close svg { width: 18px; height: 18px; }
-  .profile { display: flex; align-items: center; gap: 10px; padding: 4px 8px 16px; text-decoration: none; min-width: 0; }
-  .profile img { width: 40px; height: 40px; border-radius: var(--radius-full); object-fit: cover; flex-shrink: 0; }
-  .profile b { display: block; color: var(--heading); font-weight: 500; font-size: 14px; line-height: 1.4; }
-  .profile span { display: block; color: var(--body); font-size: 12px; line-height: 1.4; }
-  .nav-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-  .nav-item {
-    display: flex; align-items: center; padding: 6px 8px; border-radius: var(--radius-default);
-    color: var(--heading); font-size: 14px; font-weight: 500; text-decoration: none; transition: background-color 150ms ease;
-  }
-  .nav-item svg { width: 16px; height: 16px; color: var(--body); margin-right: 8px; transition: color 75ms ease; }
-  .nav-item.active { background: var(--neutral-secondary-strong); color: var(--fg-brand-strong); }
-  .nav-item.active svg { color: var(--fg-brand-strong); }
-  .nav-item:active { background: var(--neutral-secondary-medium); }
-  .nav-item .ext { margin: 0 0 0 auto; width: 12px; height: 12px; color: var(--body-subtle); }
-  @media (hover: hover) and (pointer: fine) {
-    .nav-item:hover { background: var(--neutral-secondary-medium); }
-    .nav-item:hover svg { color: var(--heading); }
-  }
-  @media (pointer: coarse) { .nav-item { min-height: 44px; } }
-  .nav-sep { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-default); }
-  .nav-sep .label { font-size: 12px; font-weight: 500; color: var(--body); padding: 0 8px 8px; }
-  .sidebar-foot { margin-top: auto; padding: 24px 8px 0; font-size: 12px; color: var(--body); }
-  .scrim { position: fixed; inset: 0; z-index: 25; background: rgb(9 9 11 / 0.4); opacity: 0; pointer-events: none; transition: opacity 400ms var(--ease-drawer); }
-  .scrim.open { opacity: 1; pointer-events: auto; }
-
-  /* Mobile top bar */
-  .topbar {
-    position: sticky; top: 0; z-index: 20; height: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
-    padding: env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    background: var(--neutral-primary-soft); border-bottom: 1px solid var(--border-default);
-  }
-  .topbar .profile { padding: 0; }
-  .topbar .profile img { width: 32px; height: 32px; }
-  .topbar .profile b { white-space: nowrap; }
-  .crumb { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 14px; color: var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .crumb::before { content: "/"; color: var(--border-default-strong); }
-  .crumb:empty { display: none; }
-  .topbar .btn-ghost svg { width: 20px; height: 20px; }
-
-  main { min-width: 0; }
-  .page {
-    container: page / inline-size;
-    max-width: 960px; margin: 0 auto;
-    padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
-    padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
-  }
-  .page > section { padding: var(--section-y) 0; border-bottom: 1px solid var(--border-default); }
-  .page > section:last-of-type { border-bottom: 0; padding-bottom: calc(var(--section-y) + env(safe-area-inset-bottom, 0px)); }
-  .section-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: clamp(24px, 2vw + 16px, 32px); }
-
-  @media (max-width: 1023px) {
-    html { scroll-padding-top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + 16px); }
-  }
-  @media (min-width: 1024px) {
-    .sidebar { transform: none; transition: none; width: 256px; }
-    .sidebar.open { box-shadow: none; }
-    .sidebar-close, .topbar, .scrim { display: none; }
-    main { margin-left: 256px; }
-  }
-
-  /* Overview: single column, side-by-side once the column has room */
-  .overview { display: grid; gap: clamp(24px, 3vw, 48px); }
-  .portrait {
-    width: clamp(112px, 28vw, 160px); aspect-ratio: 1; padding: 4px; border-radius: var(--radius-base);
-    box-shadow: 0 0 0 1px var(--border-default); background: var(--neutral-primary-soft);
-  }
-  .portrait img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-default); }
-  .overview h1 { margin-bottom: 12px; }
-  .overview .role { color: var(--heading); font-weight: 500; margin-bottom: clamp(16px, 2vw, 24px); font-size: clamp(15px, 0.1vw + 14.6px, 16px); line-height: 1.5; }
-  .overview .actions { margin-top: clamp(24px, 2vw + 16px, 32px); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .facts { margin: clamp(24px, 2vw + 16px, 32px) 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 12px 32px; }
-  .facts li { display: flex; align-items: center; font-size: 14px; line-height: 1.5; min-width: 0; }
-  .facts svg { width: 16px; height: 16px; margin-right: 6px; color: var(--body); }
-  .facts a { overflow-wrap: anywhere; }
-  @container page (min-width: 720px) {
-    .overview { grid-template-columns: 1fr clamp(180px, 26cqi, 240px); align-items: start; }
-    .portrait { width: 100%; order: 2; }
-  }
-  @container page (max-width: 519px) {
-    .overview .actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
-    .btn-group { display: flex; width: 100%; }
-    .btn-group .btn { flex: 1; padding: 8px 6px; }
-    .facts { flex-direction: column; }
-  }
-
-  /* First-visit entrance: rare, so a short stagger is allowed */
-  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-  .enter { animation: rise 300ms var(--ease-out) both; }
-  .enter-1 { animation-delay: 0ms; } .enter-2 { animation-delay: 50ms; } .enter-3 { animation-delay: 100ms; }
-  .enter-4 { animation-delay: 150ms; } .enter-5 { animation-delay: 200ms; }
-  .no-enter .enter { animation: none; }
-
-  /* Expandable items: each card adapts to its own width */
-  .items { display: grid; gap: 12px; }
-  .item {
-    container-type: inline-size;
-    background: var(--neutral-primary-soft); border: 1px solid var(--border-default);
-    border-radius: var(--radius-base); box-shadow: var(--shadow-sm); overflow: hidden;
-    transition: box-shadow 200ms var(--ease-out), border-color 200ms var(--ease-out);
-  }
-  .item.open { box-shadow: var(--shadow-md); border-color: var(--border-default-strong); }
-  .item-trigger {
-    width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: start; text-align: left;
-    padding: 14px 16px; min-height: 56px; border: 0; background: transparent; cursor: pointer; font: inherit; color: inherit;
-    transition: background-color 100ms ease;
-  }
-  .item-trigger:active { background: var(--neutral-secondary-medium); }
-  .item-trigger:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--brand); border-radius: var(--radius-base); }
-  @media (hover: hover) and (pointer: fine) {
-    .item-trigger:hover { background: var(--neutral-secondary-soft); }
-    .item-trigger:active { background: var(--neutral-secondary-medium); }
-  }
-  .item-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--heading); font-size: 16px; font-weight: 500; line-height: 1.4; }
-  .item-sub { display: block; font-size: 14px; line-height: 1.5; margin-top: 2px; }
-  .item-summary { display: block; font-size: 14px; line-height: 1.5; margin-top: 8px; color: var(--body); }
-  .item-dates-sm { display: block; font-size: 12px; line-height: 1.5; color: var(--body); margin-top: 2px; font-variant-numeric: tabular-nums; }
-  .item-side { display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 1.5; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .item-side .when { display: none; }
-  .chev {
-    width: 28px; height: 28px; display: grid; place-items: center; border-radius: var(--radius-default);
-    border: 1px solid var(--border-default); background: var(--neutral-primary-soft); color: var(--body);
-    transition: transform 200ms var(--ease-in-out);
-  }
-  .chev svg { width: 16px; height: 16px; }
-  .item.open .chev { transform: rotate(180deg); }
-  @container (min-width: 560px) {
-    .item-trigger { padding: 16px 20px; }
-    .item-side .when { display: inline; }
-    .item-dates-sm { display: none; }
-    .collapse-body { padding: 0 20px 20px; }
-  }
-
-  /* Height reveal via grid rows; content fades and settles just behind it */
-  .collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 200ms var(--ease-out); }
-  .item.open .collapse { grid-template-rows: 1fr; transition-duration: 250ms; }
-  .collapse-inner { overflow: hidden; min-height: 0; }
-  .collapse-body {
-    padding: 0 16px 16px;
-    opacity: 0; transform: translateY(-4px);
-    transition: opacity 150ms var(--ease-out), transform 200ms var(--ease-out);
-  }
-  .item.open .collapse-body { opacity: 1; transform: translateY(0); transition-duration: 250ms; transition-delay: 50ms; }
-  .collapse-body > * + * { margin-top: 16px; }
-
-  .bullets { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; display: grid; gap: 8px; }
-  .bullets li::marker { color: var(--body-subtle); }
-  .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .checklist li { display: flex; align-items: flex-start; font-size: 14px; line-height: 1.5; }
-  .checklist svg { width: 16px; height: 16px; margin: 2px 6px 0 0; color: var(--fg-brand); }
-  .bullets li, .checklist li { opacity: 0; transform: translateY(4px); transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out); }
-  .item.open .bullets li, .item.open .checklist li { opacity: 1; transform: translateY(0); transition-duration: 250ms; }
-  .item.open li:nth-child(1) { transition-delay: 60ms; }
-  .item.open li:nth-child(2) { transition-delay: 100ms; }
-  .item.open li:nth-child(3) { transition-delay: 140ms; }
-  .item.open li:nth-child(4) { transition-delay: 180ms; }
-  .item.open li:nth-child(5) { transition-delay: 220ms; }
-
-  .facts-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 24px; margin: 16px 0 0;
-    padding: 12px 16px; background: var(--neutral-secondary-soft); border: 1px solid var(--border-default); border-radius: var(--radius-base);
-    font-size: 14px; line-height: 1.5;
-  }
-  .facts-grid dt { color: var(--body); font-size: 12px; font-weight: 500; }
-  .facts-grid dd { margin: 2px 0 0; color: var(--heading); }
-
-  /* Tables: rows become stacked label/value pairs on narrow columns */
-  .table-wrap {
-    overflow-x: auto; background: var(--neutral-primary-soft); border: 1px solid var(--border-default);
-    border-radius: var(--radius-base); box-shadow: var(--shadow-2xs);
-  }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; color: var(--body); text-align: left; }
-  thead th { background: var(--neutral-secondary-soft); font-weight: 500; border-bottom: 1px solid var(--border-default); }
-  th, td { padding: 12px 16px; vertical-align: top; overflow-wrap: anywhere; }
-  tbody tr { background: var(--neutral-primary); }
-  tbody tr:not(:last-child) { border-bottom: 1px solid var(--border-default); }
-  tbody th[scope="row"] { color: var(--heading); font-weight: 500; width: clamp(140px, 28%, 200px); }
-  @container page (max-width: 479px) {
-    .table-wrap thead { display: none; }
-    .table-wrap tr, .table-wrap th, .table-wrap td { display: block; width: auto !important; }
-    .table-wrap tbody th[scope="row"] { padding: 12px 16px 2px; font-size: 12px; color: var(--body); }
-    .table-wrap td { padding: 0 16px 12px; color: var(--heading); }
-  }
-  .edu-title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; margin-bottom: 16px; }
-  .subhead { margin: clamp(32px, 3vw + 20px, 48px) 0 16px; }
-
-  /* Contact */
-  .contact-card {
-    display: grid; gap: 16px 24px; align-items: center; padding: clamp(16px, 2.5vw + 8px, 32px); border-radius: var(--radius-base);
-    background: var(--neutral-primary-soft); border: 1px solid var(--border-default); box-shadow: var(--shadow-sm);
-  }
-  .contact-card .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  @container page (min-width: 640px) { .contact-card { grid-template-columns: 1fr auto; } }
-  @container page (max-width: 519px) {
-    .contact-card .actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
-  }
-
-  /* Reduced motion: keep fades, drop movement */
-  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .enter { animation: fade 200ms ease both; }
-    .sidebar, .collapse, .chev { transition: none; }
-    .btn:active { transform: none; }
-    .collapse-body, .bullets li, .checklist li { transform: none !important; transition-property: opacity; transition-delay: 0ms !important; }
-  }
+  :focus-visible { outline: 1px solid #18181b; outline-offset: 2px; }
+  ul { list-style: none; color: #52525b; }
+  ul li + li { margin-top: .25rem; }
+  ul li::before { content: "\2013\00a0\00a0"; color: #a1a1aa; }
+  #more[hidden] { display: block; } .js #more[hidden] { display: none; }
+  #more { animation: in .25s ease-out; }
+  @keyframes in { from { opacity: 0; transform: translateY(-2px); } }
+  footer { margin-top: 3.5rem; color: #71717a; }
+  footer nav span { margin: 0 .5rem; color: #d4d4d8; }
+  footer p { margin-top: .25rem; }
+  @media (prefers-reduced-motion: reduce) { #more { animation: none; } * { transition: none !important; } }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
-    <symbol id="i-brief" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
-    <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
-    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></symbol>
-    <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></symbol>
-    <symbol id="i-in" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
-    <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-  </defs>
-</svg>
-
-<aside class="sidebar" id="sidebar" aria-label="Site navigation">
-  <div class="sidebar-inner">
-    <div class="sidebar-head">
-      <a class="profile" href="#overview">
-        <img src="/assets/img/avatar-v3-96.jpg" alt="" width="40" height="40">
-        <span><b>Akash Sathish</b><span>UNC Chapel Hill</span></span>
-      </a>
-      <button class="btn btn-ghost sidebar-close" id="close" aria-label="Close navigation"><svg><use href="#i-x"/></svg></button>
-    </div>
-    <ul class="nav-list">
-      <li><a class="nav-item" href="#overview"><svg><use href="#i-user"/></svg>Overview</a></li>
-      <li><a class="nav-item" href="#experience"><svg><use href="#i-brief"/></svg>Experience</a></li>
-      <li><a class="nav-item" href="#projects"><svg><use href="#i-code"/></svg>Projects</a></li>
-      <li><a class="nav-item" href="#education"><svg><use href="#i-cap"/></svg>Education</a></li>
-      <li><a class="nav-item" href="#activities"><svg><use href="#i-users"/></svg>Activities</a></li>
-      <li><a class="nav-item" href="#contact"><svg><use href="#i-mail"/></svg>Contact</a></li>
-    </ul>
-    <div class="nav-sep">
-      <p class="label">Links</p>
-      <ul class="nav-list">
-        <li><a class="nav-item" href="/assets/Akash_Sathish_Resume.pdf" target="_blank" rel="noopener"><svg><use href="#i-file"/></svg>Resume (PDF)<svg class="ext"><use href="#i-ext"/></svg></a></li>
-        <li><a class="nav-item" href="https://www.linkedin.com/in/akashsathish/" target="_blank" rel="noopener"><svg><use href="#i-in"/></svg>LinkedIn<svg class="ext"><use href="#i-ext"/></svg></a></li>
-        <li><a class="nav-item" href="https://github.com/Akash-Sathish8" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub<svg class="ext"><use href="#i-ext"/></svg></a></li>
-      </ul>
-    </div>
-    <p class="sidebar-foot">Chapel Hill, North Carolina</p>
-  </div>
-</aside>
-<div class="scrim" id="scrim"></div>
-
 <main>
-  <header class="topbar">
-    <div style="display:flex;align-items:center;gap:8px;min-width:0">
-      <a class="profile" href="#overview">
-        <img src="/assets/img/avatar-v3-96.jpg" alt="" width="32" height="32">
-        <span><b>Akash Sathish</b></span>
-      </a>
-      <span class="crumb" id="crumb"></span>
-    </div>
-    <button class="btn btn-ghost" id="menu" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
-  </header>
-
-  <div class="page">
-    <section id="overview" data-label="Overview">
-      <div class="overview">
-        <div class="portrait enter enter-2">
-          <picture>
-            <source type="image/avif" srcset="/assets/img/portrait-v3-160.avif 160w, /assets/img/portrait-v3-320.avif 320w, /assets/img/portrait-v3-480.avif 480w, /assets/img/portrait-v3-640.avif 640w" sizes="(max-width: 719px) 160px, 240px">
-            <source type="image/webp" srcset="/assets/img/portrait-v3-160.webp 160w, /assets/img/portrait-v3-320.webp 320w, /assets/img/portrait-v3-480.webp 480w, /assets/img/portrait-v3-640.webp 640w" sizes="(max-width: 719px) 160px, 240px">
-            <img src="/assets/img/portrait-v3-480.jpg" srcset="/assets/img/portrait-v3-160.jpg 160w, /assets/img/portrait-v3-320.jpg 320w, /assets/img/portrait-v3-480.jpg 480w, /assets/img/portrait-v3-640.jpg 640w" sizes="(max-width: 719px) 160px, 240px" alt="Portrait of Akash Sathish" width="240" height="240" fetchpriority="high" decoding="async">
-          </picture>
-        </div>
-        <div>
-          <h1 class="enter enter-1">Akash Sathish</h1>
-          <p class="role enter enter-2">Computer Science and Data Science, University of North Carolina at Chapel Hill</p>
-          <p class="lead enter enter-3">Computer Science and Data Science at UNC, minor in Artificial Intelligence.<br>Incoming Software @ Fidelity Investments. Previous AI Engineer at Snapback Sports.</p>
-          <div class="actions enter enter-4">
-            <a class="btn btn-brand" href="mailto:akash8@unc.edu"><svg><use href="#i-mail"/></svg>Email</a>
-            <div class="btn-group" role="group" aria-label="Profiles">
-              <a class="btn btn-tertiary" href="/assets/Akash_Sathish_Resume.pdf" target="_blank" rel="noopener"><svg><use href="#i-file"/></svg>Resume</a>
-              <a class="btn btn-tertiary" href="https://www.linkedin.com/in/akashsathish/" target="_blank" rel="noopener"><svg><use href="#i-in"/></svg>LinkedIn</a>
-              <a class="btn btn-tertiary" href="https://github.com/Akash-Sathish8" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub</a>
-            </div>
-          </div>
-          <ul class="facts enter enter-5">
-            <li><svg><use href="#i-pin"/></svg>Chapel Hill, NC</li>
-            <li><svg><use href="#i-mail"/></svg><a href="mailto:akash8@unc.edu">akash8@unc.edu</a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience" data-label="Experience">
-      <div class="section-head">
-        <h2>Experience</h2>
-        <button class="btn btn-tertiary btn-sm toggle-all">Expand all</button>
-      </div>
-      <div class="items">
-        <article class="item">
-          <button class="item-trigger" aria-expanded="false" aria-controls="x-snapback">
-            <span>
-              <span class="item-title">Snapback Sports</span>
-              <span class="item-sub">AI Engineer, New York, NY</span>
-              <span class="item-dates-sm">Jun 2026 – Sep 2026</span>
-              <span class="item-summary">Built the LLM pipeline behind Snapback Trivia, an app with 100K+ downloads.</span>
-            </span>
-            <span class="item-side"><span class="when">Jun 2026 – Sep 2026</span><span class="chev"><svg><use href="#i-chev"/></svg></span></span>
-          </button>
-          <div class="collapse" id="x-snapback" inert><div class="collapse-inner"><div class="collapse-body">
-            <ul class="bullets">
-              <li>Built the LLM pipeline that generates trivia questions, with schema validation and prompt caching. Accuracy held above 98% on an 800+ question evaluation set.</li>
-              <li>Reduced incorrect questions by grounding generation in sourced sports data (RAG) and adding an LLM-as-judge review step before anything was published.</li>
-              <li>Shipped new features and game modes in the Snapback Trivia app (100K+ downloads) using React Native.</li>
-              <li>Shipped Snapback Experiences, a gameday planning web platform that handled more than 1,000 concurrent users.</li>
-              <li>Built an offline-first iOS app with multi-device sync and session authentication, released to TestFlight for internal beta.</li>
-            </ul>
-            <div class="badges"><span class="badge badge-gray">Python</span><span class="badge badge-gray">LLMs</span><span class="badge badge-gray">RAG</span><span class="badge badge-gray">React Native</span><span class="badge badge-gray">Swift</span></div>
-          </div></div></div>
-        </article>
-        <article class="item">
-          <button class="item-trigger" aria-expanded="false" aria-controls="x-intelitrade">
-            <span>
-              <span class="item-title">Intelitrade</span>
-              <span class="item-sub">Software Engineer, Chapel Hill, NC</span>
-              <span class="item-dates-sm">Jan 2026 – May 2026</span>
-              <span class="item-summary">LLM sentiment analysis and an internal AI agent for developer workflows.</span>
-            </span>
-            <span class="item-side"><span class="when">Jan 2026 – May 2026</span><span class="chev"><svg><use href="#i-chev"/></svg></span></span>
-          </button>
-          <div class="collapse" id="x-intelitrade" inert><div class="collapse-inner"><div class="collapse-body">
-            <ul class="bullets">
-              <li>Developed an LLM sentiment analysis system using the OpenAI API and LangChain, validated against human ratings on more than 400 articles.</li>
-              <li>Built an internal AI agent for developer workflows with tool-scoped permissions and human approval steps. It was adopted across the team.</li>
-            </ul>
-            <div class="badges"><span class="badge badge-gray">OpenAI API</span><span class="badge badge-gray">LangChain</span><span class="badge badge-gray">Python</span></div>
-          </div></div></div>
-        </article>
-        <article class="item">
-          <button class="item-trigger" aria-expanded="false" aria-controls="x-klotsa">
-            <span>
-              <span class="item-title">UNC Klotsa Group</span>
-              <span class="item-sub">Research Software Developer, Chapel Hill, NC</span>
-              <span class="item-dates-sm">Dec 2025 – Jan 2026</span>
-              <span class="item-summary">Faculty profile and matching system for 40+ faculty.</span>
-            </span>
-            <span class="item-side"><span class="when">Dec 2025 – Jan 2026</span><span class="chev"><svg><use href="#i-chev"/></svg></span></span>
-          </button>
-          <div class="collapse" id="x-klotsa" inert><div class="collapse-inner"><div class="collapse-body">
-            <ul class="bullets">
-              <li>Built a faculty profile system in Next.js and PostgreSQL for more than 40 faculty, replacing a spreadsheet maintained by hand.</li>
-              <li>Connected profile edits to the matching engine in real time, so matches for 90+ clinician and faculty pairs updated immediately.</li>
-            </ul>
-            <div class="badges"><span class="badge badge-gray">Next.js</span><span class="badge badge-gray">PostgreSQL</span></div>
-          </div></div></div>
-        </article>
-      </div>
-    </section>
-
-    <section id="projects" data-label="Projects">
-      <div class="section-head">
-        <h2>Projects</h2>
-        <button class="btn btn-tertiary btn-sm toggle-all">Expand all</button>
-      </div>
-      <div class="items">
-        <article class="item">
-          <button class="item-trigger" aria-expanded="false" aria-controls="p-mailsentry">
-            <span>
-              <span class="item-title">MailSentry <span class="badge badge-success">Mac App Store</span></span>
-              <span class="item-summary">Lets AI assistants work with your email without access to your real mail account.</span>
-            </span>
-            <span class="item-side"><span class="chev"><svg><use href="#i-chev"/></svg></span></span>
-          </button>
-          <div class="collapse" id="p-mailsentry" inert><div class="collapse-inner"><div class="collapse-body">
-            <ul class="checklist">
-              <li><svg><use href="#i-check"/></svg>Apple MailKit extension and a sandboxed launchd helper that give assistants a read-only IMAP copy of your mail.</li>
-              <li><svg><use href="#i-check"/></svg>Limits that copy to mail from your primary address, cleaned by a MIME parser and several detectors for hidden text.</li>
-              <li><svg><use href="#i-check"/></svg>Any action an assistant takes goes through an MCP server with rate limiting and requires your approval.</li>
-            </ul>
-            <dl class="facts-grid">
-              <div><dt>Platform</dt><dd>macOS, fully on-device</dd></div>
-              <div><dt>Built with</dt><dd>Swift, MailKit, MCP, IMAP</dd></div>
-              <div><dt>Testing</dt><dd>315+ Swift Testing cases</dd></div>
-              <div><dt>Timeline</dt><dd>Aug 2026 to present</dd></div>
-            </dl>
-          </div></div></div>
-        </article>
-        <article class="item">
-          <button class="item-trigger" aria-expanded="false" aria-controls="p-arceo">
-            <span>
-              <span class="item-title">Arceo <span class="badge badge-brand">In development</span></span>
-              <span class="item-summary">Estimates what an AI agent will cost and the worst it could do, before it ships.</span>
-            </span>
-            <span class="item-side"><span class="chev"><svg><use href="#i-chev"/></svg></span></span>
-          </button>
-          <div class="collapse" id="p-arceo" inert><div class="collapse-inner"><div class="collapse-body">
-            <ul class="checklist">
-              <li><svg><use href="#i-check"/></svg>Three-tier cost forecasting engine that predicts an agent's LLM spend before deployment, within 7% of actual spend.</li>
-              <li><svg><use href="#i-check"/></svg>Scoring engine that identifies the most damaging thing an agent could do based on the tools it has access to.</li>
-              <li><svg><use href="#i-check"/></svg>Found a sequence in OpenAI's six-agent customer service demo that could issue refunds without approval.</li>
-              <li><svg><use href="#i-check"/></svg>GitHub Actions workflow that checks agent safety on each pull request and blocks the merge when risk is too high.</li>
-            </ul>
-            <dl class="facts-grid">
-              <div><dt>Type</dt><dd>AI agent security</dd></div>
-              <div><dt>Built with</dt><dd>Python, FastAPI, TypeScript, GitHub Actions</dd></div>
-              <div><dt>Timeline</dt><dd>Feb 2026 to present</dd></div>
-            </dl>
-          </div></div></div>
-        </article>
-        <article class="item">
-          <button class="item-trigger" aria-expanded="false" aria-controls="p-backbuddy">
-            <span>
-              <span class="item-title">BackBuddy <span class="badge badge-alt">March 2026</span></span>
-              <span class="item-summary">A trading assistant for Kalshi sports markets that follows several NCAA games at once.</span>
-            </span>
-            <span class="item-side"><span class="chev"><svg><use href="#i-chev"/></svg></span></span>
-          </button>
-          <div class="collapse" id="p-backbuddy" inert><div class="collapse-inner"><div class="collapse-body">
-            <ul class="checklist">
-              <li><svg><use href="#i-check"/></svg>Integrated Kalshi's REST API with a FastAPI backend for automated trade execution.</li>
-              <li><svg><use href="#i-check"/></svg>Live profit and loss tracking, with custom React hooks for alerts.</li>
-              <li><svg><use href="#i-check"/></svg>Cash-out warnings tied to the current state of each game.</li>
-            </ul>
-            <dl class="facts-grid">
-              <div><dt>Type</dt><dd>Trading assistant</dd></div>
-              <div><dt>Built with</dt><dd>FastAPI, React, Kalshi API</dd></div>
-            </dl>
-          </div></div></div>
-        </article>
-      </div>
-    </section>
-
-    <section id="education" data-label="Education">
-      <div class="section-head"><h2>Education</h2></div>
-      <div class="edu-title">
-        <h3>University of North Carolina at Chapel Hill</h3>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <tbody>
-            <tr><th scope="row">Degrees</th><td>B.S. Computer Science, B.S. Data Science</td></tr>
-            <tr><th scope="row">Minor</th><td>Artificial Intelligence</td></tr>
-            <tr><th scope="row">Coursework</th><td>Data Structures and Algorithms, Computer Programming, Systems Fundamentals, Discrete Mathematics</td></tr>
-            <tr><th scope="row">Honors</th><td>Dean's List, Fidelity Hackathon Winner, Eagle Scout</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3 class="subhead">Technical skills</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Area</th><th scope="col">Skills</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Languages</th><td>Python, Swift, SwiftUI, Java, SQL, TypeScript, JavaScript, C</td></tr>
-            <tr><th scope="row">Frameworks and tools</th><td>FastAPI, Next.js, React Native, PostgreSQL, Cloudflare Workers, Xcode, Swift Testing</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="activities" data-label="Activities">
-      <div class="section-head"><h2>Activities</h2></div>
-      <div class="items">
-        <article class="item">
-          <button class="item-trigger" aria-expanded="false" aria-controls="a-appteam">
-            <span>
-              <span class="item-title">App Team Carolina</span>
-              <span class="item-dates-sm">Sep 2025 – Present</span>
-            </span>
-            <span class="item-side"><span class="when">Sep 2025 – Present</span><span class="chev"><svg><use href="#i-chev"/></svg></span></span>
-          </button>
-          <div class="collapse" id="a-appteam" inert><div class="collapse-inner"><div class="collapse-body">
-            <p class="text-sm">Completed the iOS development curriculum, building SwiftUI apps using MVVM, JSON decoding, and REST API integration.</p>
-          </div></div></div>
-        </article>
-        <article class="item">
-          <button class="item-trigger" aria-expanded="false" aria-controls="a-deloitte">
-            <span>
-              <span class="item-title">Deloitte Workshop</span>
-              <span class="item-dates-sm">Aug 2026 – Nov 2026</span>
-            </span>
-            <span class="item-side"><span class="when">Aug 2026 – Nov 2026</span><span class="chev"><svg><use href="#i-chev"/></svg></span></span>
-          </button>
-          <div class="collapse" id="a-deloitte" inert><div class="collapse-inner"><div class="collapse-body">
-            <p class="text-sm">Replaced a manual business workflow with an automated Salesforce process, including conditional branching and exception handling.</p>
-          </div></div></div>
-        </article>
-      </div>
-    </section>
-
-    <section id="contact" data-label="Contact">
-      <div class="contact-card">
-        <div><h2>Contact</h2></div>
-        <div class="actions">
-          <a class="btn btn-brand" href="mailto:akash8@unc.edu"><svg><use href="#i-mail"/></svg>akash8@unc.edu</a>
-          <a class="btn btn-tertiary" href="/assets/Akash_Sathish_Resume.pdf" target="_blank" rel="noopener"><svg><use href="#i-file"/></svg>Download resume</a>
-        </div>
-      </div>
-    </section>
-  </div>
+  <p>Hi, I'm Akash. I study computer science and data science at UNC Chapel Hill, with a minor in AI. Next, I'm joining Fidelity Investments as a software engineer.</p>
+  <p>This past summer I was an AI engineer at Snapback Sports, where I built the LLM pipeline behind Snapback Trivia, an app with 100K+ downloads.</p>
+  <p>Right now I'm building MailSentry, a Mac app that lets AI assistants work with your email without touching your real account, and <a href="https://arceoai.app" target="_blank" rel="noreferrer">Arceo</a>, which tells you what an AI agent will cost and the worst it could do before it ships.</p>
+  <p>You can find a few other things I've done <button type="button" id="toggle" aria-expanded="false" aria-controls="more">here</button>.</p>
+  <ul id="more" hidden>
+    <li>Built an LLM sentiment model and an internal AI agent at Intelitrade</li>
+    <li>Built a faculty matching system for UNC's Klotsa Group</li>
+    <li>Built BackBuddy, a trading assistant for Kalshi sports markets</li>
+    <li>Won the Fidelity Hackathon</li>
+    <li>Eagle Scout</li>
+  </ul>
+  <footer>
+    <nav aria-label="Links"><a href="https://www.linkedin.com/in/akashsathish/" target="_blank" rel="noreferrer">LinkedIn</a><span aria-hidden="true">/</span><a href="https://github.com/Akash-Sathish8" target="_blank" rel="noreferrer">GitHub</a><span aria-hidden="true">/</span><a href="/resume">Resume</a></nav>
+    <p>akash8 [at] unc [dot] edu</p>
+  </footer>
 </main>
-
 <script>
-  const root = document.documentElement;
-  const sidebar = document.getElementById('sidebar'), scrim = document.getElementById('scrim');
-  const menu = document.getElementById('menu'), closeBtn = document.getElementById('close');
-  const desktop = matchMedia('(min-width: 1024px)');
-
-  // Drawer: scroll lock, focus handling, inert when off-screen
-  const isOpen = () => sidebar.classList.contains('open');
-  const setMenu = open => {
-    sidebar.classList.toggle('open', open);
-    scrim.classList.toggle('open', open);
-    menu.setAttribute('aria-expanded', open);
-    // Safari doesn't focus tapped buttons, so focus on <body> also counts as coming from the drawer
-    const focusWasInside = sidebar.contains(document.activeElement) || document.activeElement === document.body;
-    root.classList.toggle('lock', open && !desktop.matches);
-    sidebar.style.transform = '';
-    if (open) { sidebar.inert = false; closeBtn.focus({ preventScroll: true }); }
-    else {
-      if (focusWasInside && !desktop.matches) menu.focus({ preventScroll: true });
-      sidebar.inert = !desktop.matches;
-    }
-  };
-  menu.addEventListener('click', () => setMenu(true));
-  closeBtn.addEventListener('click', () => setMenu(false));
-  scrim.addEventListener('click', () => setMenu(false));
-  sidebar.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { if (!desktop.matches) setMenu(false); }));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) setMenu(false); });
-
-  // Crossing into desktop (rotation, window resize) clears any drawer state
-  const syncLayout = () => { if (desktop.matches) setMenu(false); else sidebar.inert = !isOpen(); };
-  desktop.addEventListener('change', syncLayout);
-  syncLayout();
-
-  // Swipe left to dismiss: distance or velocity, transform set directly on the drawer
-  let drag = null, swallowClick = false;
-  sidebar.addEventListener('pointerdown', e => {
-    if (desktop.matches || !isOpen() || drag || e.pointerType === 'mouse') return;
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), dx: 0, active: false };
+  const t = document.getElementById('toggle'), m = document.getElementById('more');
+  t.addEventListener('click', () => {
+    const open = m.hidden;
+    m.hidden = !open;
+    t.setAttribute('aria-expanded', open);
   });
-  sidebar.addEventListener('pointermove', e => {
-    if (!drag || e.pointerId !== drag.id) return;
-    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (!drag.active) {
-      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
-      drag.active = true;
-      try { sidebar.setPointerCapture(e.pointerId); } catch {}
-      sidebar.classList.add('dragging');
-    }
-    drag.dx = Math.min(0, dx);
-    sidebar.style.transform = `translateX(${drag.dx}px)`;
-  });
-  const endDrag = e => {
-    if (!drag || e.pointerId !== drag.id) return;
-    const d = drag; drag = null;
-    if (!d.active) return;
-    swallowClick = true; setTimeout(() => { swallowClick = false; }, 0);
-    sidebar.classList.remove('dragging');
-    const velocity = Math.abs(d.dx) / Math.max(1, Date.now() - d.t);
-    if (Math.abs(d.dx) > sidebar.offsetWidth * 0.3 || velocity > 0.11) setMenu(false);
-    else sidebar.style.transform = '';
-  };
-  sidebar.addEventListener('pointerup', endDrag);
-  sidebar.addEventListener('pointercancel', endDrag);
-  sidebar.addEventListener('click', e => { if (swallowClick) { e.preventDefault(); e.stopPropagation(); } }, true);
-
-  // Active section: sidebar highlight + mobile top bar label
-  const crumb = document.getElementById('crumb');
-  const navItems = [...document.querySelectorAll('.nav-list a[href^="#"]')];
-  const sections = [...document.querySelectorAll('.page > section')];
-  const setActive = section => {
-    navItems.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + section.id));
-    crumb.textContent = section.id === 'overview' ? '' : section.dataset.label;
-  };
-  const atBottom = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-  const io = new IntersectionObserver(entries => {
-    if (atBottom()) return;
-    entries.forEach(e => { if (e.isIntersecting) setActive(e.target); });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  sections.forEach(s => io.observe(s));
-  // The last section is too short to reach the trigger line, so mark it once the page bottoms out
-  addEventListener('scroll', () => { if (atBottom()) setActive(sections[sections.length - 1]); }, { passive: true });
-
-  // Expandable items
-  const setItem = (item, open) => {
-    const trigger = item.querySelector('.item-trigger');
-    item.classList.toggle('open', open);
-    trigger.setAttribute('aria-expanded', open);
-    document.getElementById(trigger.getAttribute('aria-controls')).inert = !open;
-  };
-  const syncToggle = section => {
-    const btn = section.querySelector('.toggle-all');
-    if (!btn) return;
-    const items = [...section.querySelectorAll('.item')];
-    btn.textContent = items.every(i => i.classList.contains('open')) ? 'Collapse all' : 'Expand all';
-  };
-  document.querySelectorAll('.item-trigger').forEach(t => t.addEventListener('click', () => {
-    const item = t.closest('.item');
-    setItem(item, !item.classList.contains('open'));
-    syncToggle(t.closest('section'));
-  }));
-  document.querySelectorAll('.toggle-all').forEach(btn => btn.addEventListener('click', () => {
-    const section = btn.closest('section');
-    const items = [...section.querySelectorAll('.item')];
-    const open = !items.every(i => i.classList.contains('open'));
-    items.forEach(i => setItem(i, open));
-    syncToggle(section);
-  }));
 </script>
 </body>
 </html>
