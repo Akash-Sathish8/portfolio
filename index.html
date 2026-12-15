@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light only">
 <title>Akash Sathish</title>
 <meta name="description" content="Akash Sathish. Building Arceo and MailSentry. Computer science and data science at UNC Chapel Hill.">
 <meta property="og:title" content="Akash Sathish">
@@ -23,11 +24,6 @@
   }
   :root {
     --bg: #fff; --ink: #323437; --soft: #575c66; --cell: #ebebed; --accent: #1b52a0;
-    color-scheme: light;
-  }
-  .dark {
-    --bg: #111214; --ink: #ececee; --soft: #9a9ea8; --cell: #222327; --accent: #6f9bea;
-    color-scheme: dark;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; background: var(--bg); }
@@ -35,7 +31,6 @@
     background: var(--bg); color: var(--ink);
     font: 400 16px/1.5 Figtree, -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
-    transition: background-color .2s ease, color .2s ease;
   }
   a { color: inherit; text-decoration: none; transition: color .15s ease; }
   a:hover { color: var(--accent); }
@@ -45,23 +40,13 @@
     max-width: 1040px; margin: 0 auto;
     padding: 0 max(1.5rem, env(safe-area-inset-right)) 0 max(1.5rem, env(safe-area-inset-left));
   }
-  header { display: flex; justify-content: space-between; align-items: center; height: 4.25rem; }
-  .mark { font-size: 2rem; font-weight: 800; letter-spacing: -.05em; line-height: 1; }
-  .mark:hover { color: var(--ink); }
-  .theme {
-    width: 2.25rem; height: 2.25rem; margin-right: -.5rem; display: grid; place-items: center;
-    background: none; border: 0; border-radius: 999px; color: var(--ink); cursor: pointer;
-  }
-  .theme:hover { background: var(--cell); }
-  .theme .moon, .dark .theme .sun { display: none; }
-  .dark .theme .moon { display: block; }
 
   main {
     display: grid; gap: 3.5rem;
-    padding: clamp(3rem, 10vh, 5.5rem) 0 4rem;
+    padding: clamp(4.5rem, 16vh, 9.5rem) 0 4rem;
   }
   @media (min-width: 900px) {
-    main { grid-template-columns: 1fr 480px; gap: 3rem; min-height: calc(100svh - 4.25rem); align-content: start; }
+    main { grid-template-columns: 1fr 480px; gap: 3rem; align-content: start; }
   }
 
   .hi { color: var(--soft); font-size: 1.15rem; font-weight: 500; }
@@ -89,19 +74,11 @@
   .stats b { color: var(--accent); font-weight: 500; }
   aside a:hover .gh { opacity: .85; }
 
-  @media (prefers-reduced-motion: reduce) { body, a { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { a { transition: none; } }
 </style>
-<script>if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');</script>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <a class="mark" href="/">akash.</a>
-    <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">
-      <svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
-      <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
-    </button>
-  </header>
   <main>
     <section>
       <p class="hi">hi, i'm</p>
@@ -145,10 +122,6 @@
     last = m;
   }
   document.getElementById('months').innerHTML = html;
-  document.getElementById('theme').addEventListener('click', () => {
-    const dark = document.documentElement.classList.toggle('dark');
-    localStorage.theme = dark ? 'dark' : 'light';
-  });
 </script>
 </body>
 </html>
