@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#FFFFFF">
 <title>Akash Sathish</title>
-<meta name="description" content="I'm Akash. I study computer science and data science at UNC Chapel Hill, and I build things with AI.">
+<meta name="description" content="Akash Sathish. Building Arceo and MailSentry. Computer science and data science at UNC Chapel Hill.">
 <meta property="og:title" content="Akash Sathish">
-<meta property="og:description" content="I study computer science and data science at UNC Chapel Hill, and I build things with AI.">
+<meta property="og:description" content="Building Arceo and MailSentry. Computer science and data science at UNC Chapel Hill.">
 <meta property="og:image" content="https://akashsathish.com/assets/og.jpg">
 <meta property="og:url" content="https://akashsathish.com">
 <meta property="og:type" content="profile">
@@ -16,78 +15,139 @@
 <link rel="icon" href="/favicon-v2-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/favicon-v2-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon-v2.png">
-<link rel="preload" href="/assets/fonts/inter-latin-var-v1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/figtree-latin-var-v1.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face {
-    font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
-    src: url("/assets/fonts/inter-latin-var-v1.woff2") format("woff2");
+    font-family: "Figtree"; font-style: normal; font-weight: 400 800; font-display: swap;
+    src: url("/assets/fonts/figtree-latin-var-v1.woff2") format("woff2");
   }
-  @font-face {
-    font-family: "Inter Fallback"; src: local("Arial");
-    size-adjust: 107%; ascent-override: 90%; descent-override: 22.43%; line-gap-override: 0%;
+  :root {
+    --bg: #fff; --ink: #323437; --soft: #575c66; --cell: #ebebed; --accent: #1b52a0;
+    color-scheme: light;
+  }
+  .dark {
+    --bg: #111214; --ink: #ececee; --soft: #9a9ea8; --cell: #222327; --accent: #6f9bea;
+    color-scheme: dark;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; background: var(--bg); }
   body {
-    background: #fff; color: #18181b;
-    font: 400 15px/1.7 Inter, "Inter Fallback", -apple-system, sans-serif;
+    background: var(--bg); color: var(--ink);
+    font: 400 16px/1.5 Figtree, -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
+    transition: background-color .2s ease, color .2s ease;
   }
+  a { color: inherit; text-decoration: none; transition: color .15s ease; }
+  a:hover { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap {
+    max-width: 1040px; margin: 0 auto;
+    padding: 0 max(1.5rem, env(safe-area-inset-right)) 0 max(1.5rem, env(safe-area-inset-left));
+  }
+  header { display: flex; justify-content: space-between; align-items: center; height: 4.25rem; }
+  .mark { font-size: 2rem; font-weight: 800; letter-spacing: -.05em; line-height: 1; }
+  .mark:hover { color: var(--ink); }
+  .theme {
+    width: 2.25rem; height: 2.25rem; margin-right: -.5rem; display: grid; place-items: center;
+    background: none; border: 0; border-radius: 999px; color: var(--ink); cursor: pointer;
+  }
+  .theme:hover { background: var(--cell); }
+  .theme .moon, .dark .theme .sun { display: none; }
+  .dark .theme .moon { display: block; }
+
   main {
-    max-width: 36rem; margin: 0 auto;
-    padding: max(4.5rem, 12vh) 1.5rem 4rem;
-    padding-left: max(1.5rem, env(safe-area-inset-left));
-    padding-right: max(1.5rem, env(safe-area-inset-right));
+    display: grid; gap: 3.5rem;
+    padding: clamp(3rem, 10vh, 5.5rem) 0 4rem;
   }
-  p + p, p + ul, ul + p { margin-top: 1.25rem; }
-  a, button {
-    color: inherit; text-decoration: underline;
-    text-decoration-color: #d4d4d8; text-decoration-thickness: 1px; text-underline-offset: 3px;
-    transition: text-decoration-color .15s ease;
+  @media (min-width: 900px) {
+    main { grid-template-columns: 1fr 480px; gap: 3rem; min-height: calc(100svh - 4.25rem); align-content: start; }
   }
-  a:hover, button:hover, button[aria-expanded="true"] { text-decoration-color: #18181b; }
-  button {
-    font: inherit; background: none; border: 0; cursor: pointer;
-    text-decoration-style: dotted;
+
+  .hi { color: var(--soft); font-size: 1.15rem; font-weight: 500; }
+  h1 {
+    font-size: clamp(3rem, 4.6vw + 1rem, 4.15rem); font-weight: 700;
+    line-height: 1.02; letter-spacing: -.06em; margin: .15rem 0 2.6rem;
   }
-  :focus-visible { outline: 1px solid #18181b; outline-offset: 2px; }
-  ul { list-style: none; color: #52525b; }
-  ul li + li { margin-top: .25rem; }
-  ul li::before { content: "\2013\00a0\00a0"; color: #a1a1aa; }
-  #more[hidden] { display: block; } .js #more[hidden] { display: none; }
-  #more { animation: in .25s ease-out; }
-  @keyframes in { from { opacity: 0; transform: translateY(-2px); } }
-  footer { margin-top: 3.5rem; color: #71717a; }
-  footer nav span { margin: 0 .5rem; color: #d4d4d8; }
-  footer p { margin-top: .25rem; }
-  @media (prefers-reduced-motion: reduce) { #more { animation: none; } * { transition: none !important; } }
+
+  .label { color: var(--soft); font-size: .9rem; font-weight: 500; margin-bottom: .45rem; }
+  .building { display: grid; gap: .5rem; justify-items: start; }
+  .links { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: 2.25rem; font-size: .875rem; }
+  .email { margin-top: 1.1rem; color: var(--soft); font-size: .875rem; }
+
+  /* GitHub contributions */
+  aside { padding-top: 2.2rem; }
+  .gh { display: grid; grid-template-columns: repeat(53, 1fr); grid-template-rows: repeat(7, auto); grid-auto-flow: column; gap: 2px; }
+  .gh i { aspect-ratio: 1; border-radius: 1.5px; background: var(--cell); }
+  .gh i[data-l="1"] { background: color-mix(in srgb, var(--accent) 38%, var(--cell)); }
+  .gh i[data-l="2"] { background: color-mix(in srgb, var(--accent) 62%, var(--cell)); }
+  .gh i[data-l="3"] { background: color-mix(in srgb, var(--accent) 82%, var(--cell)); }
+  .gh i[data-l="4"] { background: var(--accent); }
+  .months { display: grid; grid-template-columns: repeat(53, 1fr); margin-top: .5rem; color: var(--soft); font-size: .72rem; }
+  .months span { white-space: nowrap; }
+  .stats { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.1rem; margin-top: 1.1rem; color: var(--soft); font-size: .81rem; }
+  .stats b { color: var(--accent); font-weight: 500; }
+  aside a:hover .gh { opacity: .85; }
+
+  @media (prefers-reduced-motion: reduce) { body, a { transition: none; } }
 </style>
-<script>document.documentElement.classList.add('js');</script>
+<script>if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');</script>
 </head>
 <body>
-<main>
-  <p>Hi, I'm Akash. I study computer science and data science at UNC Chapel Hill, with a minor in AI. Next, I'm joining Fidelity Investments as a software engineer.</p>
-  <p>This past summer I was an AI engineer at Snapback Sports, where I built the LLM pipeline behind Snapback Trivia, an app with 100K+ downloads.</p>
-  <p>Right now I'm building MailSentry, a Mac app that lets AI assistants work with your email without touching your real account, and <a href="https://arceoai.app" target="_blank" rel="noreferrer">Arceo</a>, which tells you what an AI agent will cost and the worst it could do before it ships.</p>
-  <p>You can find a few other things I've done <button type="button" id="toggle" aria-expanded="false" aria-controls="more">here</button>.</p>
-  <ul id="more" hidden>
-    <li>Built an LLM sentiment model and an internal AI agent at Intelitrade</li>
-    <li>Built a faculty matching system for UNC's Klotsa Group</li>
-    <li>Built BackBuddy, a trading assistant for Kalshi sports markets</li>
-    <li>Won the Fidelity Hackathon</li>
-    <li>Eagle Scout</li>
-  </ul>
-  <footer>
-    <nav aria-label="Links"><a href="https://www.linkedin.com/in/akashsathish/" target="_blank" rel="noreferrer">LinkedIn</a><span aria-hidden="true">/</span><a href="https://github.com/Akash-Sathish8" target="_blank" rel="noreferrer">GitHub</a><span aria-hidden="true">/</span><a href="/resume">Resume</a></nav>
-    <p>akash8 [at] unc [dot] edu</p>
-  </footer>
-</main>
+<div class="wrap">
+  <header>
+    <a class="mark" href="/">akash.</a>
+    <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">
+      <svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+      <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+    </button>
+  </header>
+  <main>
+    <section>
+      <p class="hi">hi, i'm</p>
+      <h1>akash<br>sathish.</h1>
+      <p class="label">what i'm building</p>
+      <div class="building">
+        <a href="https://arceoai.app" target="_blank" rel="noreferrer">arceoai.app</a>
+        <span>mailsentry</span>
+      </div>
+      <nav class="links" aria-label="Links">
+        <a href="https://www.linkedin.com/in/akashsathish/" target="_blank" rel="noreferrer">linkedin</a>
+        <a href="https://github.com/Akash-Sathish8" target="_blank" rel="noreferrer">github</a>
+        <a href="/resume">resume</a>
+      </nav>
+      <p class="email">akash8 [at] unc [dot] edu</p>
+    </section>
+    <aside aria-label="GitHub contributions in the last year">
+      <a href="https://github.com/Akash-Sathish8" target="_blank" rel="noreferrer" aria-label="GitHub profile">
+        <div class="gh" id="gh"></div>
+        <div class="months" id="months" aria-hidden="true"></div>
+      </a>
+      <div class="stats">
+        <span><b>455</b> contributions</span>
+        <span><b>65</b> active days</span>
+        <span><b>10</b>-day streak</span>
+      </div>
+    </aside>
+  </main>
+</div>
 <script>
-  const t = document.getElementById('toggle'), m = document.getElementById('more');
-  t.addEventListener('click', () => {
-    const open = m.hidden;
-    m.hidden = !open;
-    t.setAttribute('aria-expanded', open);
+  // GitHub contribution levels (0-4), one per day starting Sunday 2025-12-14. Snapshot 2026-12-14.
+  const start = new Date(2025, 11, 14);
+  const levels = "0000000000000000000000000000000000000000000000000000000000000000000000100010000001000000000000010000111100110140000000000000000000000000000000000000100000000000000000000100110001140001000112000000000101001014422112140001000001000000012100000000000100024434300100000000110110000000000010010100000000100000000000000000000000310000101002012000000000000000000000000000020";
+  document.getElementById('gh').innerHTML = [...levels].map(l => `<i data-l="${l}"></i>`).join('');
+  const names = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  let html = '', last = -1;
+  for (let c = 0; c < 53; c++) {
+    const d = new Date(start); d.setDate(d.getDate() + c * 7);
+    const m = d.getMonth();
+    html += (m !== last && c < 51 && (last !== -1 || d.getDate() <= 7)) ? `<span>${names[m]}</span>` : '<span></span>';
+    last = m;
+  }
+  document.getElementById('months').innerHTML = html;
+  document.getElementById('theme').addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    localStorage.theme = dark ? 'dark' : 'light';
   });
 </script>
 </body>
