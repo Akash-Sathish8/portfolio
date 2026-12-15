@@ -16,112 +16,140 @@
 <link rel="icon" href="/favicon-v2-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/favicon-v2-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon-v2.png">
-<link rel="preload" href="/assets/fonts/figtree-latin-var-v1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-var-v1.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face {
-    font-family: "Figtree"; font-style: normal; font-weight: 400 800; font-display: swap;
-    src: url("/assets/fonts/figtree-latin-var-v1.woff2") format("woff2");
+    font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+    src: url("/assets/fonts/inter-latin-var-v1.woff2") format("woff2");
   }
   :root {
-    --bg: #fff; --ink: #323437; --soft: #575c66; --cell: #ebebed; --accent: #1b52a0;
+    --ink: #111827; --soft: #6b7280; --faint: #9ca3af; --line: #e5e7eb;
+    --cell: #f0f2f5;
+    --c1: #c3dcf0; --c2: #86bbe3; --c3: #4b9cd3; --c4: #13294b; /* Carolina blue to UNC navy */
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; background: var(--bg); }
+  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
   body {
-    background: var(--bg); color: var(--ink);
-    font: 400 16px/1.5 Figtree, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #fff; color: var(--ink);
+    font: 400 16px/1.6 Inter, -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  a { color: inherit; text-decoration: none; transition: color .15s ease; }
-  a:hover { color: var(--accent); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-
-  .wrap {
-    max-width: 1040px; margin: 0 auto;
-    padding: 0 max(1.5rem, env(safe-area-inset-right)) 0 max(1.5rem, env(safe-area-inset-left));
-  }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--c3); outline-offset: 3px; border-radius: 2px; }
 
   main {
-    display: grid; gap: 3.5rem;
-    padding: clamp(4.5rem, 16vh, 9.5rem) 0 4rem;
+    max-width: 52rem; margin: 0 auto;
+    padding: clamp(4rem, 17vh, 10rem) max(1.5rem, env(safe-area-inset-right)) 4rem max(1.5rem, env(safe-area-inset-left));
   }
-  @media (min-width: 900px) {
-    main { grid-template-columns: 1fr 480px; gap: 3rem; align-content: start; }
-  }
+  h1 { font-size: 1.75rem; font-weight: 600; letter-spacing: -.025em; line-height: 1.2; }
+  .intro { margin-top: .6rem; color: var(--soft); max-width: 34rem; }
+  .intro a { color: var(--ink); border-bottom: 1px solid var(--line); transition: border-color .15s ease; }
+  .intro a:hover { border-color: var(--ink); }
 
-  .hi { color: var(--soft); font-size: 1.15rem; font-weight: 500; }
-  h1 {
-    font-size: clamp(3rem, 4.6vw + 1rem, 4.15rem); font-weight: 700;
-    line-height: 1.02; letter-spacing: -.06em; margin: .15rem 0 2.6rem;
-  }
-
-  .label { color: var(--soft); font-size: .9rem; font-weight: 500; margin-bottom: .45rem; }
-  .building { display: grid; gap: .5rem; justify-items: start; }
-  .links { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: 2.25rem; font-size: .875rem; }
-  .email { margin-top: 1.1rem; color: var(--soft); font-size: .875rem; }
-
-  /* GitHub contributions */
-  aside { padding-top: 2.2rem; }
-  .gh { display: grid; grid-template-columns: repeat(53, 1fr); grid-template-rows: repeat(7, auto); grid-auto-flow: column; gap: 2px; }
-  .gh i { aspect-ratio: 1; border-radius: 1.5px; background: var(--cell); }
-  .gh i[data-l="1"] { background: color-mix(in srgb, var(--accent) 38%, var(--cell)); }
-  .gh i[data-l="2"] { background: color-mix(in srgb, var(--accent) 62%, var(--cell)); }
-  .gh i[data-l="3"] { background: color-mix(in srgb, var(--accent) 82%, var(--cell)); }
-  .gh i[data-l="4"] { background: var(--accent); }
-  .months { display: grid; grid-template-columns: repeat(53, 1fr); margin-top: .5rem; color: var(--soft); font-size: .72rem; }
+  /* contribution graph */
+  .graph { margin-top: 3.5rem; position: relative; }
+  .months { display: grid; grid-template-columns: repeat(var(--weeks), 1fr); gap: 3px; margin-bottom: .4rem; font: 400 .7rem/1 var(--mono); color: var(--faint); }
   .months span { white-space: nowrap; }
-  .stats { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.1rem; margin-top: 1.1rem; color: var(--soft); font-size: .81rem; }
-  .stats b { color: var(--accent); font-weight: 500; }
-  aside a:hover .gh { opacity: .85; }
+  .cells { display: grid; grid-template-columns: repeat(var(--weeks), 1fr); grid-template-rows: repeat(7, auto); grid-auto-flow: column; gap: 3px; }
+  .cells i { aspect-ratio: 1; border-radius: 3px; background: var(--cell); }
+  .cells i[data-l="1"] { background: var(--c1); }
+  .cells i[data-l="2"] { background: var(--c2); }
+  .cells i[data-l="3"] { background: var(--c3); }
+  .cells i[data-l="4"] { background: var(--c4); }
+  .cells i.empty { background: transparent; }
+  .cells i:not(.empty):hover { outline: 1.5px solid var(--ink); outline-offset: 1px; }
+  .tip {
+    position: absolute; pointer-events: none; transform: translate(-50%, calc(-100% - 8px));
+    background: var(--ink); color: #fff; font: 500 .72rem/1 var(--mono); padding: .45rem .55rem; border-radius: 5px;
+    white-space: nowrap; opacity: 0; transition: opacity .1s ease;
+  }
+  .tip.on { opacity: 1; }
+  .meta { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: .9rem; font: 400 .75rem/1.4 var(--mono); color: var(--soft); }
+  .meta b { color: var(--ink); font-weight: 500; }
+  .legend { display: flex; align-items: center; gap: 3px; color: var(--faint); }
+  .legend i { width: 10px; height: 10px; border-radius: 2px; background: var(--cell); }
+  .legend span { margin: 0 .3rem; }
+  @media (max-width: 599px) { .legend { display: none; } }
 
-  @media (prefers-reduced-motion: reduce) { a { transition: none; } }
+  footer { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin-top: 4.5rem; font: 400 .8rem/1 var(--mono); color: var(--soft); }
+  footer a { transition: color .15s ease; }
+  footer a:hover { color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <main>
-    <section>
-      <p class="hi">hi, i'm</p>
-      <h1>akash<br>sathish.</h1>
-      <p class="label">what i'm building</p>
-      <div class="building">
-        <a href="https://arceoai.app" target="_blank" rel="noreferrer">arceoai.app</a>
-        <span>mailsentry</span>
-      </div>
-      <nav class="links" aria-label="Links">
-        <a href="https://www.linkedin.com/in/akashsathish/" target="_blank" rel="noreferrer">linkedin</a>
-        <a href="https://github.com/Akash-Sathish8" target="_blank" rel="noreferrer">github</a>
-        <a href="/resume">resume</a>
-      </nav>
-      <p class="email">akash8 [at] unc [dot] edu</p>
-    </section>
-    <aside aria-label="GitHub contributions in the last year">
-      <a href="https://github.com/Akash-Sathish8" target="_blank" rel="noreferrer" aria-label="GitHub profile">
-        <div class="gh" id="gh"></div>
-        <div class="months" id="months" aria-hidden="true"></div>
-      </a>
-      <div class="stats">
-        <span><b>455</b> contributions</span>
-        <span><b>65</b> active days</span>
-        <span><b>10</b>-day streak</span>
-      </div>
-    </aside>
-  </main>
-</div>
+<main>
+  <h1>Akash Sathish</h1>
+  <p class="intro">Building <a href="https://arceoai.app" target="_blank" rel="noreferrer">Arceo</a> and MailSentry. Computer science and data science at UNC Chapel Hill.</p>
+
+  <section class="graph" id="graph" aria-label="GitHub contributions in the last year">
+    <div class="months" id="months" aria-hidden="true"></div>
+    <div class="cells" id="cells"></div>
+    <div class="tip" id="tip" role="status"></div>
+    <div class="meta">
+      <span><b>455</b> contributions in the last year</span>
+      <span class="legend" aria-hidden="true"><span>less</span><i></i><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i><span>more</span></span>
+    </div>
+  </section>
+
+  <footer>
+    <a href="https://github.com/Akash-Sathish8" target="_blank" rel="noreferrer">GitHub</a>
+    <a href="https://www.linkedin.com/in/akashsathish/" target="_blank" rel="noreferrer">LinkedIn</a>
+    <a href="/resume">Resume</a>
+    <a id="mail" href="#">Email</a>
+  </footer>
+</main>
 <script>
-  // GitHub contribution levels (0-4), one per day starting Sunday 2025-12-14. Snapshot 2026-12-14.
+  // GitHub contributions snapshot (2026-12-14). One entry per day from Sunday 2025-12-14.
+  const GH = {"start":"2025-12-14","c":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,4,4,3,1,0,0,4,3,0,3,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,6,2,0,0,0,5,6,21,0,0,0,2,0,0,0,1,3,11,0,0,0,0,0,0,0,0,0,3,0,6,0,0,3,0,6,30,24,10,10,4,5,8,4,22,0,0,0,3,0,0,0,0,0,1,0,0,0,0,0,0,0,1,11,2,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,11,20,23,16,24,18,0,0,4,0,0,0,0,0,0,0,0,1,4,0,1,3,0,0,0,0,0,0,0,0,0,0,0,2,0,0,4,0,1,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,3,0,0,0,0,2,0,4,0,0,12,0,4,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0],"l":"0000000000000000000000000000000000000000000000000000000000000000000000100010000001000000000000010000111100110140000000000000000000000000000000000000100000000000000000000100110001140001000112000000000101001014422112140001000001000000012100000000000100024434300100000000110110000000000010010100000000100000000000000000000000310000101002012000000000000000000000000000020"};
   const start = new Date(2025, 11, 14);
-  const levels = "0000000000000000000000000000000000000000000000000000000000000000000000100010000001000000000000010000111100110140000000000000000000000000000000000000100000000000000000000100110001140001000112000000000101001014422112140001000001000000012100000000000100024434300100000000110110000000000010010100000000100000000000000000000000310000101002012000000000000000000000000000020";
-  document.getElementById('gh').innerHTML = [...levels].map(l => `<i data-l="${l}"></i>`).join('');
-  const names = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
-  let html = '', last = -1;
-  for (let c = 0; c < 53; c++) {
-    const d = new Date(start); d.setDate(d.getDate() + c * 7);
-    const m = d.getMonth();
-    html += (m !== last && c < 51 && (last !== -1 || d.getDate() <= 7)) ? `<span>${names[m]}</span>` : '<span></span>';
-    last = m;
+  const cellsEl = document.getElementById('cells'), monthsEl = document.getElementById('months');
+  const graph = document.getElementById('graph'), tip = document.getElementById('tip');
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const totalWeeks = Math.ceil(GH.c.length / 7);
+  let shown = 0;
+
+  function render() {
+    const weeks = innerWidth < 600 ? 26 : totalWeeks;
+    if (weeks === shown) return;
+    shown = weeks;
+    const firstWeek = totalWeeks - weeks;
+    graph.style.setProperty('--weeks', weeks);
+    let cells = '', months = '', lastMonth = -1;
+    for (let w = firstWeek; w < totalWeeks; w++) {
+      for (let d = 0; d < 7; d++) {
+        const i = w * 7 + d;
+        cells += i < GH.c.length ? `<i data-i="${i}" data-l="${GH.l[i]}"></i>` : '<i class="empty"></i>';
+      }
+      const day = new Date(start); day.setDate(day.getDate() + w * 7);
+      const m = day.getMonth();
+      const label = m !== lastMonth && (lastMonth !== -1 || day.getDate() <= 7) && w < totalWeeks - 2;
+      months += `<span>${label ? MON[m] : ''}</span>`;
+      lastMonth = m;
+    }
+    cellsEl.innerHTML = cells;
+    monthsEl.innerHTML = months;
   }
-  document.getElementById('months').innerHTML = html;
+  render();
+  addEventListener('resize', render);
+
+  cellsEl.addEventListener('pointerover', e => {
+    const c = e.target.closest('i[data-i]');
+    if (!c) return;
+    const i = +c.dataset.i, n = GH.c[i];
+    const day = new Date(start); day.setDate(day.getDate() + i);
+    tip.textContent = `${n || 'No'} contribution${n === 1 ? '' : 's'} · ${MON[day.getMonth()]} ${day.getDate()}`;
+    const g = graph.getBoundingClientRect(), r = c.getBoundingClientRect();
+    const half = tip.offsetWidth / 2;
+    const x = Math.min(Math.max(r.left + r.width / 2 - g.left, half), g.width - half);
+    tip.style.left = x + 'px'; tip.style.top = (r.top - g.top) + 'px';
+    tip.classList.add('on');
+  });
+  cellsEl.addEventListener('pointerleave', () => tip.classList.remove('on'));
+
+  document.getElementById('mail').href = 'mailto:' + ['akash8', 'unc.edu'].join('@');
 </script>
 </body>
 </html>
